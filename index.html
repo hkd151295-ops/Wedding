@@ -65,6 +65,7 @@
               <img id="auto-scroll-play" class="styles_playButton is-hidden" src="assets/icons/play-icon.png" alt="play icon" title="Tiếp tục cuộn tự động" />
               <div class="canvas-scale-shell">
                 <div id="root-page-container"></div>
+                <section id="album-gallery-section" class="album-gallery-section" style="display:none;"></section>
               </div>
             </div>
 
@@ -250,6 +251,16 @@
         </button>
       </div>
     </aside>
+  </div>
+
+  <div id="photo-lightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới" style="display:none;">
+    <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Đóng">×</button>
+    <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Ảnh cưới" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next" aria-label="Ảnh tiếp">›</button>
   </div>
 
   <div id="global-toast" class="global-toast" role="status" aria-live="polite"></div>

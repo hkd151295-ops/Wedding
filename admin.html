@@ -75,7 +75,27 @@
     }
     .field textarea { min-height: 76px; resize: vertical; }
     .photo-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f1f4; }
-    .photo-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .photo-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #f3f4f6; }
+    .album-section-divider { margin: 28px 0 18px; border-top: 1px solid var(--border); padding-top: 22px; }
+    .album-header-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .album-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .album-photo-card {
+      display: grid; grid-template-columns: 80px 1fr auto; gap: 12px; align-items: center;
+      padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: #fafafa; margin-bottom: 10px;
+    }
+    .album-photo-card img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: #eee; }
+    .album-photo-fields { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .album-photo-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .album-empty { padding: 20px; text-align: center; color: var(--muted); border: 1px dashed #d1d5db; border-radius: 10px; background: #fafafa; }
+    .unsaved-banner {
+      padding: 10px 14px; border-radius: 8px; background: #fef3c7; color: #92400e;
+      border: 1px solid #fde68a; font-size: 13px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    @media (max-width: 640px) {
+      .photo-row, .album-photo-card { grid-template-columns: 64px 1fr; }
+      .photo-row > label.btn, .album-photo-controls { grid-column: 1 / -1; margin-top: 4px !important; }
+    }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f1f1f4; font-size: 13.5px; }
     th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
@@ -255,13 +275,47 @@
 
     <!-- Tab: Photos & Music -->
     <section id="tab-photos" class="panel" style="display:none;">
-      <h2>Thay ảnh cưới &amp; Nhạc nền</h2>
-      <p style="color:var(--muted);margin-top:0;">Bạn có thể dán URL ảnh mới hoặc bấm <strong>Tải ảnh lên</strong> (lưu trực tiếp lên Supabase Storage bucket <code>wedding-media</code>).</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="margin:0;">Thay ảnh cưới &amp; Nhạc nền</h2>
+        <button id="save-photos-btn-top" class="btn btn-primary">Lưu ảnh &amp; nhạc</button>
+      </div>
+      <p style="color:var(--muted);margin-top:0;">Bạn có thể dán URL ảnh mới hoặc bấm <strong>Cập nhật ảnh</strong> để tải ảnh lên (lưu trực tiếp lên Supabase Storage bucket <code>wedding-media</code> hoặc bộ nhớ trình duyệt ở chế độ Demo).</p>
+
+      <div id="photos-unsaved-banner" class="unsaved-banner" style="display:none;">
+        <span>Bạn có thay đổi ảnh chưa lưu. Bấm <strong>Lưu ảnh &amp; nhạc</strong> để cập nhật lên trang thiệp.</span>
+      </div>
+
       <div class="field" style="margin-bottom:16px;">
         <label>Đường dẫn nhạc nền (.mp3)</label>
         <input id="cfg-audioUrl" type="text" />
       </div>
+
+      <h3 style="margin:18px 0 8px;font-size:15px;">16 khung ảnh có sẵn trên thiệp</h3>
       <div id="photos-editor-list"></div>
+
+      <div class="album-section-divider">
+        <div class="album-header-bar">
+          <div>
+            <h3 style="margin:0 0 4px;font-size:16px;">Album ảnh thêm mới (hiển thị trên thiệp)</h3>
+            <p style="margin:0;color:var(--muted);font-size:13px;">Thêm nhiều ảnh cưới mới ngoài 16 khung cố định để hiển thị thành mục Album Ảnh Cưới ở cuối thiệp.</p>
+          </div>
+          <div class="album-actions">
+            <label class="btn btn-primary" style="cursor:pointer;">
+              ＋ Thêm ảnh mới
+              <input id="add-album-upload-input" type="file" accept="image/*" multiple style="display:none;" />
+            </label>
+            <button id="add-album-url-btn" type="button" class="btn">＋ Thêm bằng link URL</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="field"><label>Tiêu đề mục Album trên thiệp</label><input id="cfg-album-title" type="text" placeholder="Album Ảnh Cưới" /></div>
+          <div class="field"><label>Mô tả ngắn Album</label><input id="cfg-album-subtitle" type="text" placeholder="Lưu giữ những khoảnh khắc hạnh phúc của chúng mình" /></div>
+        </div>
+
+        <div id="album-photos-editor-list"></div>
+      </div>
+
       <div style="margin-top:18px;">
         <button id="save-photos-btn" class="btn btn-primary">Lưu ảnh &amp; nhạc</button>
       </div>

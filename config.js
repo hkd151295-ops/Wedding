@@ -111,6 +111,11 @@ export const DEFAULT_CONFIG = {
     fullBleedCountdown: "assets/photos/photo-02-trio-left.jpg",
     familyPortrait: "assets/photos/photo-13-family.jpg"
   },
+  album: {
+    title: "Album Ảnh Cưới",
+    subtitle: "Lưu giữ những khoảnh khắc hạnh phúc của chúng mình"
+  },
+  albumPhotos: [],
 
   // 8. Bank Transfer / VietQR Info (Shown in Mã QR modal)
   qrGift: {
